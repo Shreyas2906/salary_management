@@ -1,6 +1,19 @@
 class EmployeesController < ApplicationController
   def index
-    render json: Employee.all
+    page = params[:page].to_i > 0 ? params[:page].to_i : 1
+    per_page = params[:per_page].to_i
+
+    per_page = 10 if per_page <= 0
+    per_page = 100 if per_page > 100
+
+    employees = Employee.offset((page - 1) * per_page).limit(per_page)
+
+    render json: {
+      data: employees,
+      page: page,
+      per_page: per_page,
+      total: Employee.count
+    }
   end
 
   def show

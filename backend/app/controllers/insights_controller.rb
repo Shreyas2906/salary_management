@@ -5,7 +5,8 @@ class InsightsController < ApplicationController
     render json: {
       min_salary: employees.minimum(:salary),
       max_salary: employees.maximum(:salary),
-      avg_salary: employees.average(:salary)
+      avg_salary: employees.average(:salary),
+      total_employees: employees.count
     }
   end
 
